@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/pmt-web/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Flow — Business & Fleet OS powered by SPK Business.">
+
+  <!-- iOS & Mobile PWA meta tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="The Flow">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>The Flow</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0F172A;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    #flow-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 24px 36px 24px;
+      box-sizing: border-box;
+      background: radial-gradient(circle at 50% 38%, #1E293B 0%, #0F172A 58%, #020617 100%);
+      transition: opacity 0.38s ease-out, visibility 0.38s ease-out;
+    }
+
+    #flow-splash.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-center {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flow-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 21px;
+      background: linear-gradient(135deg, #0D9488 0%, #2563EB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(13, 148, 136, 0.36);
+      margin-bottom: 22px;
+    }
+
+    .flow-emblem svg {
+      width: 40px;
+      height: 40px;
+      fill: #FFFFFF;
+    }
+
+    .flow-title {
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      margin: 0;
+    }
+
+    .flow-subtitle {
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .flow-progress {
+      width: 156px;
+      height: 3.5px;
+      background: #1E293B;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 26px;
+    }
+
+    .flow-progress-bar {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, #2DD4BF, #3B82F6);
+      border-radius: 4px;
+      animation: flowSlide 1.25s ease-in-out infinite;
+    }
+
+    @keyframes flowSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .spk-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spk-caption {
+      color: #94A3B8;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+    }
+
+    .spk-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      letter-spacing: 0.4px;
+    }
+
+    .spk-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5.5px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spk-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spk-accent {
+      color: #2DD4BF;
+      font-weight: 900;
+    }
+
+    .spk-name {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+<!-- Pre-Flutter OEM-style Boot Splash -->
+<div id="flow-splash" aria-label="Loading The Flow">
+  <div style="height: 1px;"></div>
+  <div class="splash-center">
+    <div class="flow-emblem">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/>
+      </svg>
+    </div>
+    <h1 class="flow-title">THE FLOW</h1>
+    <div class="flow-subtitle">Business &amp; Fleet OS</div>
+    <div class="flow-progress">
+      <div class="flow-progress-bar"></div>
+    </div>
+  </div>
+  <div class="spk-footer">
+    <div class="spk-caption">POWERED BY</div>
+    <div class="spk-brand">
+        <span class="spk-icon">
+          <img src="assets/assets/App_Icon.png" alt="SPK Business" onerror="this.onerror=null;this.src='icons/Icon-192.png';" />
+        </span>
+      <span><span class="spk-accent">SPK</span> <span class="spk-name">Business</span></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    function hideSplash() {
+      var splash = document.getElementById('flow-splash');
+      if (!splash || splash.classList.contains('fade-out')) return;
+      splash.classList.add('fade-out');
+      setTimeout(function () {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 420);
+    }
+    window.addEventListener('flutter-first-frame', hideSplash);
+    // Fallback: hide once Flutter renders its flt-glass-pane or after 12s max
+    var observer = new MutationObserver(function () {
+      if (document.querySelector('flt-glass-pane, flutter-view')) {
+        setTimeout(hideSplash, 150);
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true });
+    setTimeout(hideSplash, 12000);
+  })();
+</script>
+
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
